@@ -24,20 +24,20 @@ function App()
         GetData();
     },[Search_Data])
     let arr = Pics.map((pic)=>{
-        return <Cards src={pic.src.landscape}/>
+        return <Cards key={pic.id} src={pic.src.landscape}/>
     })
     return(
         <>
         <div className='Navigation'>
             <h1 style={{padding:"2.5%"}}>Image Gallery</h1>
-            <div>
+            <div style={{display:"flex"}}>
             <button id='Search_Button' onClick={()=>{
                 let Str = document.getElementById("Search_Input").value
                 if(Str.length===0)
                     Str="nature"
                 Set_Search_Data(Str)
             }}>Search</button>
-            <input type="text" id='Search_Input'/>
+            <input type="text" id='Search_Input' style={{padding:"2%"}}/>
             </div>
         </div >
         <div className='Gallery'>
